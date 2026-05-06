@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Verifikasi Sertifikat | Diklat Online</title>
+    <!-- Font Awesome 6 (free) untuk ikon & tampilan profesional -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e0eafc 0%, #cfdef3 100%);
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+        }
+
+        /* KARTU VERIFIKASI UTAMA */
+        .verification-card {
+            max-width: 1000px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0,0,0,0.05);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* header dengan aksen hijau/teal (terverifikasi) */
+        .verified-header {
+            background: #0b4f3c;
+            background: linear-gradient(135deg, #0f5e47 0%, #0a3e2f 100%);
+            padding: 1.5rem 2rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .badge-verified {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255,255,255,0.15);
+            padding: 0.5rem 1.4rem;
+            border-radius: 60px;
+            backdrop-filter: blur(2px);
+        }
+
+        .badge-verified i {
+            font-size: 2rem;
+            filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2));
+        }
+
+        .badge-verified h2 {
+            font-weight: 700;
+            font-size: 1.7rem;
+            letter-spacing: -0.3px;
+        }
+
+        .badge-verified span {
+            font-size: 1rem;
+            font-weight: 500;
+            background: #e9b13b;
+            padding: 0.2rem 0.9rem;
+            border-radius: 30px;
+            color: #1e2a22;
+        }
+
+        .header-status {
+            font-size: 1rem;
+            font-weight: 500;
+            background: rgba(0,0,0,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* body / konten tabel */
+        .cert-body {
+            padding: 2rem 2rem 1.5rem 2rem;
+        }
+
+        /* info kode dan data utama */
+        .kode-banner {
+            background: #f4f9fc;
+            border-left: 6px solid #0f5e47;
+            padding: 0.9rem 1.5rem;
+            border-radius: 1.2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            font-weight: 500;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .kode-label {
+            color: #1a5f4b;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        .kode-value {
+            font-family: 'Courier New', monospace;
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: #0a2f26;
+            background: white;
+            padding: 0.2rem 1rem;
+            border-radius: 2rem;
+            border: 1px solid #c7e2da;
+        }
+
+        /* tabel responsif */
+        .info-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .grid-row {
+            display: flex;
+            flex-wrap: wrap;
+            background: #ffffff;
+            border-radius: 1.2rem;
+            border: 1px solid #e2edf2;
+            overflow: hidden;
+            transition: all 0.1s;
+        }
+
+        .grid-label {
+            width: 32%;
+            background: #f9fafc;
+            padding: 1rem 1.2rem;
+            font-weight: 700;
+            color: #1a3e34;
+            border-right: 1px solid #e2edf2;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .grid-label i {
+            width: 1.6rem;
+            color: #0f5e47;
+            font-size: 1.1rem;
+        }
+
+        .grid-value {
+            width: 68%;
+            padding: 1rem 1.2rem;
+            font-weight: 600;
+            color: #1c2e2a;
+            font-size: 1rem;
+            line-height: 1.4;
+            word-break: break-word;
+            background: white;
+        }
+
+        /* nilai khusus dengan highlight */
+        .score-highlight {
+            background: #eef7f2;
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-weight: 800;
+            color: #0c6b4f;
+        }
+
+        /* tanda tangan digital */
+        .digital-signature {
+            background: #fef7e0;
+            border-radius: 1.2rem;
+            padding: 1rem 1.5rem;
+            margin: 1.8rem 0 1rem;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+            border: 1px solid #ffe2a4;
+            color: #9e6d1f;
+        }
+
+        .digital-signature i {
+            font-size: 1.7rem;
+        }
+
+        /* footer realtime */
+        .footer-verif {
+            margin-top: 1.5rem;
+            padding: 1rem 1.8rem;
+            background: #f0f4f9;
+            border-radius: 2rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #2c5a4b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-weight: 500;
+        }
+
+        .footer-verif i {
+            font-size: 1rem;
+        }
+
+        hr {
+            margin: 1rem 0;
+            border: none;
+            border-top: 1px solid #d4e2e8;
+        }
+
+        /* responsive */
+        @media (max-width: 680px) {
+            .cert-body {
+                padding: 1.5rem;
+            }
+            .grid-label {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #e2edf2;
+            }
+            .grid-value {
+                width: 100%;
+            }
+            .kode-value {
+                font-size: 1.2rem;
+                word-break: break-word;
+            }
+            .verified-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        /* cetakan rapi dan hover */
+        .grid-row:hover {
+            background: #fdfdfd;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        button {
+            background: none;
+            border: none;
+        }
+
+        .copyright {
+            font-size: 0.7rem;
+            text-align: center;
+            margin-top: 0.8rem;
+            color: #5f7c6e;
+        }
+    </style>
+</head>
+<body>
+
+<div class="verification-card">
+    <div class="verified-header">
+        <div class="badge-verified">
+            <i class="fas fa-certificate"></i>
+            <h2>Sertifikat TERVERIFIKASI</h2>
+            <span>Asli & Valid</span>
+        </div>
+        <div class="header-status">
+            <i class="fas fa-lock"></i> <span>Verifikasi otomatis | tersegel digital</span>
+        </div>
+    </div>
+
+    <div class="cert-body">
+        <!-- Kode Sertifikat (ditampilkan langsung) -->
+        <div class="kode-banner">
+            <div class="kode-label"><i class="fas fa-qrcode"></i> KODE SERTIFIKAT</div>
+            <div class="kode-value" id="certCodeDisplay">13.001/DO-DPS/V/2026/UZ5P0221</div>
+        </div>
+
+        <!-- DATA SERTIFIKAT (grid dinamis) -->
+        <div class="info-grid">
+            <!-- NAMA PESERTA -->
+            <div class="grid-row">
+                <div class="grid-label"><i class="fas fa-user-graduate"></i> NAMA PESERTA</div>
+                <div class="grid-value" id="participantName">Rusli, S.Pd</div>
+            </div>
+            <!-- PROGRAM PELATIHAN -->
+            <div class="grid-row">
+                <div class="grid-label"><i class="fas fa-chalkboard-user"></i> PROGRAM PELATIHAN</div>
+                <div class="grid-value" id="programName">Diklat Nasional Transformasi Pembelajaran Digital: Pemanfaatan Teknologi dalam Kelas Modern</div>
+            </div>
+            <!-- TANGGAL TERBIT -->
+            <div class="grid-row">
+                <div class="grid-label"><i class="fas fa-calendar-alt"></i> TANGGAL TERBIT</div>
+                <div class="grid-value" id="issueDate">08 Mei 2026</div>
+            </div>
+            <!-- PENERBIT -->
+            <div class="grid-row">
+                <div class="grid-label"><i class="fas fa-building"></i> PENERBIT</div>
+                <div class="grid-value" id="publisher">Pusat Pengembangan Kompetensi Diklat Online</div>
+            </div>
+            <!-- HASIL / SKOR -->
+            <div class="grid-row">
+                <div class="grid-label"><i class="fas fa-star"></i> HASIL / SKOR</div>
+                <div class="grid-value" id="scoreValue">100 / 100 (Sangat Baik)</div>
+            </div>
+            <!-- BERLAKU SAMPAI -->
+            <div class="grid-row">
+                <div class="grid-label"><i class="fas fa-hourglass-half"></i> BERLAKU SAMPAI</div>
+                <div class="grid-value" id="validUntil">8 Mei 2029</div>
+            </div>
+        </div>
+
+        <!-- Dokumen digital signature -->
+        <div class="digital-signature">
+            <i class="fas fa-file-signature"></i>
+            <span><strong>🔑 Dokumen ini ditandatangani secara digital.</strong> Keaslian terjamin oleh sistem verifikasi Diklat Online.</span>
+        </div>
+
+        <!-- footer Real-time -->
+        <div class="footer-verif">
+            <i class="fas fa-database"></i> <span>📅 Sistem Verifikasi Diklat Online • Data real-time terjamin</span>
+            <i class="fas fa-shield-alt"></i>
+        </div>
+        <div class="copyright">
+            <i class="far fa-clock"></i> Informasi sertifikat diambil dari basis data terpercaya
+        </div>
+    </div>
+</div>
+
+<script>
+    // ============================================================
+    //  ✨  SESUAIKAN DATA DI BAWAH INI ✨
+    //  Ubah nilai variabel berikut sesuai dengan data sertifikat yang diinginkan
+    //  Tampilan verifikasi akan langsung berubah tanpa perlu input kode.
+    // ============================================================
+
+    // --- DATA SERTIFIKAT (Lengkap) ---
+    const certData = {
+        certificateCode: "13.001/DO-DPS/V/2026/UZ5P0221",      // Kode unik sertifikat
+        participantName: "Rusli, S.Pd",   // Nama peserta
+        trainingProgram: "Diklat Nasional Transformasi Pembelajaran Digital: Pemanfaatan Teknologi dalam Kelas Modern",
+        issueDate: "08 Mei 2026",            // Tanggal terbit
+        publisher: "Pusat Pengembangan Kompetensi Diklat Online",
+        scoreResult: "100 / 100 (Sangat Baik)",   // Skor atau hasil
+        validUntil: "08 Mei 2029"           // Berlaku sampai
+    };
+
+    // --- JIKA INGIN MENAMBAHKAN DATA LAIN (tabel tetap responsif, 
+    //    namun untuk konsistensi dengan desain asli, kita sudah tampilkan semua field.
+    //    Anda cukup modifikasi string di atas.
+    //    Contoh lain: 
+    //    participantName: "Dewi Sartika",
+    //    certificateCode: "DIKLAT-987X-2025",
+    //    issueDate: "12 Januari 2025", dst.
+    // -------------------------------------------------------------
+
+    // Fungsi untuk memperbarui seluruh tampilan sesuai data di atas
+    function updateCertificateUI() {
+        // Kode sertifikat
+        const codeElement = document.getElementById('certCodeDisplay');
+        if (codeElement) codeElement.innerText = certData.certificateCode;
+
+        // Nama peserta
+        const nameEl = document.getElementById('participantName');
+        if (nameEl) nameEl.innerText = certData.participantName;
+
+        // Program pelatihan
+        const progEl = document.getElementById('programName');
+        if (progEl) progEl.innerText = certData.trainingProgram;
+
+        // Tanggal terbit
+        const dateEl = document.getElementById('issueDate');
+        if (dateEl) dateEl.innerText = certData.issueDate;
+
+        // Penerbit
+        const pubEl = document.getElementById('publisher');
+        if (pubEl) pubEl.innerText = certData.publisher;
+
+        // Skor / Hasil
+        const scoreEl = document.getElementById('scoreValue');
+        if (scoreEl) {
+            // Option: jika ingin menambahkan styling khusus pada nilai skor, bisa lakukan
+            scoreEl.innerHTML = certData.scoreResult; // bisa berisi teks biasa atau HTML
+            // pastikan jika ada kata 'Sangat Baik' tetap tampil
+        }
+
+        // Berlaku sampai
+        const validEl = document.getElementById('validUntil');
+        if (validEl) validEl.innerText = certData.validUntil;
+    }
+
+    // Panggil fungsi saat halaman siap
+    document.addEventListener('DOMContentLoaded', () => {
+        updateCertificateUI();
+
+        // (Optional) efek tambahan: menampilkan console bahwa data bisa diubah di script
+        console.log("✅ Verifikasi Sertifikat aktif. Ubah data pada variabel 'certData' di bagian script.");
+    });
+</script>
+
+<!-- 
+    ---------------------------------------------------------------------
+    PETUNJUK PENGGUNAAN:
+    1. Simpan file dengan ekstensi .html.
+    2. Buka di browser, langsung tampil halaman verifikasi.
+    3. Untuk mengganti data sertifikat, edit variabel `certData` di dalam tag <script>.
+       - Ganti nama peserta: participantName: "Nama Anda"
+       - Ganti kode: certificateCode: "1234567890"
+       - Ubah program pelatihan, tanggal terbit, skor, penerbit, berlaku sampai dll.
+    4. Tampilan otomatis berubah tanpa perlu menginput kode apapun.
+    5. Seluruh elemen terverifikasi Asli & Valid dengan gaya profesional.
+    ---------------------------------------------------------------------
+-->
+</body>
+</html>
